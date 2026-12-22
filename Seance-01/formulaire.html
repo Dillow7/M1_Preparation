@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Création d'une nouvelle séance</title>
+</head>
+<body>
+
+    <h1>Création d'une nouvelle séance</h1>
+
+    <form action="/create_seance" method="post">
+
+        <div class="champ">
+            <label for="date">Semaine du :</label>
+            <input type="date" id="date" name="date" required>
+        </div>
+
+        <h3>Jours d'entraînement</h3>
+
+        <div class="champ">
+            <label><input type="checkbox" name="jours[]" value="lundi"> Lundi</label>
+            <label><input type="checkbox" name="jours[]" value="mardi"> Mardi</label>
+            <label><input type="checkbox" name="jours[]" value="mercredi"> Mercredi</label>
+            <label><input type="checkbox" name="jours[]" value="jeudi"> Jeudi</label>
+            <label><input type="checkbox" name="jours[]" value="vendredi"> Vendredi</label>
+        </div>
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Groupe musculaire</th>
+                    <th>Exercice</th>
+                    <th>Sélection</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <!-- Pectoraux -->
+                <tr>
+                    <td rowspan="3">Pectoraux</td>
+                    <td>Développé couché</td>
+                    <td><input type="checkbox" name="exercices[]" value="developpe_couche"></td>
+                </tr>
+                <tr>
+                    <td>Développé incliné</td>
+                    <td><input type="checkbox" name="exercices[]" value="developpe_incline"></td>
+                </tr>
+                <tr>
+                    <td>Pompes</td>
+                    <td><input type="checkbox" name="exercices[]" value="pompes"></td>
+                </tr>
+
+                <!-- Dos -->
+                <tr>
+                    <td rowspan="4">Dos</td>
+                    <td>Tractions</td>
+                    <td><input type="checkbox" name="exercices[]" value="tractions"></td>
+                </tr>
+                <tr>
+                    <td>Rowing barre</td>
+                    <td><input type="checkbox" name="exercices[]" value="rowing"></td>
+                </tr>
+                <tr>
+                    <td>Tirage vertical</td>
+                    <td><input type="checkbox" name="exercices[]" value="tirage_vertical"></td>
+                </tr>
+                <tr>
+                    <td>Tirage horizontal</td>
+                    <td><input type="checkbox" name="exercices[]" value="tirage_horizontal"></td>
+                </tr>
+
+                <!-- Jambes -->
+                <tr>
+                    <td rowspan="4">Jambes</td>
+                    <td>Squat</td>
+                    <td><input type="checkbox" name="exercices[]" value="squat"></td>
+                </tr>
+                <tr>
+                    <td>Presse à cuisses</td>
+                    <td><input type="checkbox" name="exercices[]" value="presse"></td>
+                </tr>
+                <tr>
+                    <td>Fentes</td>
+                    <td><input type="checkbox" name="exercices[]" value="fentes"></td>
+                </tr>
+                <tr>
+                    <td>Leg curl</td>
+                    <td><input type="checkbox" name="exercices[]" value="leg_curl"></td>
+                </tr>
+
+                <!-- Épaules -->
+                <tr>
+                    <td rowspan="3">Épaules</td>
+                    <td>Développé militaire</td>
+                    <td><input type="checkbox" name="exercices[]" value="developpe_militaire"></td>
+                </tr>
+                <tr>
+                    <td>Élévations latérales</td>
+                    <td><input type="checkbox" name="exercices[]" value="elevation_laterale"></td>
+                </tr>
+                <tr>
+                    <td>Oiseau avec haltères</td>
+                    <td><input type="checkbox" name="exercices[]" value="oiseau"></td>
+                </tr>
+
+                <!-- Biceps -->
+                <tr>
+                    <td rowspan="3">Biceps</td>
+                    <td>Curl barre</td>
+                    <td><input type="checkbox" name="exercices[]" value="curl_barre"></td>
+                </tr>
+                <tr>
+                    <td>Curl marteau</td>
+                    <td><input type="checkbox" name="exercices[]" value="curl_marteau"></td>
+                </tr>
+                <tr>
+                    <td>Curl incliné</td>
+                    <td><input type="checkbox" name="exercices[]" value="curl_incline"></td>
+                </tr>
+
+                <!-- Triceps -->
+                <tr>
+                    <td rowspan="3">Triceps</td>
+                    <td>Extension poulie</td>
+                    <td><input type="checkbox" name="exercices[]" value="extension_poulie"></td>
+                </tr>
+                <tr>
+                    <td>Dips</td>
+                    <td><input type="checkbox" name="exercices[]" value="dips"></td>
+                </tr>
+                <tr>
+                    <td>Barre au front</td>
+                    <td><input type="checkbox" name="exercices[]" value="barre_au_front"></td>
+                </tr>
+
+                <!-- Abdominaux -->
+                <tr>
+                    <td rowspan="3">Abdominaux</td>
+                    <td>Crunch</td>
+                    <td><input type="checkbox" name="exercices[]" value="crunch"></td>
+                </tr>
+                <tr>
+                    <td>Gainage</td>
+                    <td><input type="checkbox" name="exercices[]" value="gainage"></td>
+                </tr>
+                <tr>
+                    <td>Relevé de jambes</td>
+                    <td><input type="checkbox" name="exercices[]" value="releve_jambes"></td>
+                </tr>
+            </tbody>
+        </table>
+        <button type="submit">Créer la séance</button>
+
+    </form>
+
+</body>
+</html>
