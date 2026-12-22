@@ -4,53 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Détail de la séance</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f4f7fb; }
+        .page-header { background: linear-gradient(120deg, #102a43, #176b87); }
+        .content-card { border: 0; border-radius: 1rem; }
+    </style>
 </head>
 <body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container"><a class="navbar-brand fw-bold" href="liste.html">GYM EXO</a><a class="btn btn-outline-light btn-sm" href="liste.html">← Mes séances</a></div>
+    </nav>
 
-    <h1>Détail de la séance</h1>
+    <header class="page-header text-white py-5">
+        <div class="container py-2">
+            <span class="badge text-bg-warning mb-3">Lundi</span>
+            <h1 class="display-6 fw-bold">Dos &amp; triceps</h1>
+            <p class="mb-0 opacity-75">Semaine du 21 décembre 2026</p>
+        </div>
+    </header>
 
-    <p><strong>Semaine du :</strong> 21/12/2026</p>
-
-    <h2>Jours d'entraînement : Lundi</h2>
-
-
-    <h3>Exercices sélectionnés</h2>
-
-    <table border="1">
-        <thead>
-            <tr>
-                <th>Groupe musculaire</th>
-                <th>Exercice</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            <tr>
-                <td rowspan="2">Triceps</td>
-                <td>Extension triceps à la poulie</td>
-            </tr>
-
-            <tr>
-                <td>Dips</td>
-            </tr>
-            <tr>
-                <td rowspan="3">Dos</td>
-                <td>Tractions</td>
-            </tr>
-            <tr>
-                <td>Rowing barre</td>
-            </tr>
-            <tr>
-                <td>Tirage verticale</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <br>
-
-    <a href="liste.html">Retour aux séances</a>
-
-    <button type="button">Supprimer la séance</button>
-
+    <main class="container py-5">
+        <section class="card content-card shadow-sm">
+            <div class="card-body p-4 p-md-5">
+                <h2 class="h4 mb-4">Exercices sélectionnés</h2>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle mb-0">
+                        <thead class="table-dark"><tr><th scope="col">Groupe musculaire</th><th scope="col">Exercice</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row" rowspan="2">Triceps</th><td>Extension triceps à la poulie</td></tr>
+                            <tr><td>Dips</td></tr>
+                            <tr><th scope="row" rowspan="3">Dos</th><td>Tractions</td></tr>
+                            <tr><td>Rowing barre</td></tr>
+                            <tr><td>Tirage vertical</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="d-flex flex-column flex-sm-row gap-2 justify-content-between mt-4">
+                    <a class="btn btn-outline-secondary" href="liste.html">Retour aux séances</a>
+                    <button class="btn btn-outline-danger" type="button">Supprimer la séance</button>
+                </div>
+            </div>
+        </section>
+    </main>
 </body>
 </html>
