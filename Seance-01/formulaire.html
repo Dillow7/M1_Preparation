@@ -3,182 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Création d'une nouvelle séance</title>
+    <title>Création d'un nouveau prêt</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body { background: #f4f7fb; }
-        .page-header { background: linear-gradient(120deg, #102a43, #176b87); }
-        .form-card { border: 0; border-radius: 1rem; }
-        .days-list label { cursor: pointer; }
-        .table th { white-space: nowrap; }
-    </style>
+    <link href="css/style.css" rel="stylesheet">
+
 </head>
 <body>
-    <nav class="navbar navbar-dark bg-dark">
-        <div class="container"><a class="navbar-brand fw-bold" href="liste.html">GYM EXO</a><a class="btn btn-outline-light btn-sm" href="liste.html">← Mes séances</a></div>
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-semibold" href="index.html">Prêt de matériel</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigationPrincipale" aria-controls="navigationPrincipale" aria-expanded="false" aria-label="Afficher ou masquer la navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navigationPrincipale">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="liste.html">Équipements</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="formulaire.html" aria-current="page">Nouveau prêt</a></li>
+                </ul>
+            </div>
+        </div>
     </nav>
 
-    <header class="page-header text-white py-5">
-        <div class="container py-2"><p class="text-uppercase small fw-semibold mb-2 opacity-75">Planification</p><h1 class="display-6 fw-bold mb-0">Créer une séance</h1></div>
-    </header>
-
     <main class="container py-5">
-        <form action="/create_seance" method="post">
-            <section class="card form-card shadow-sm mb-4">
-                <div class="card-body p-4">
-                    <div class="mb-4">
-                        <label class="form-label fw-semibold" for="date">Semaine du</label>
-                        <input class="form-control" type="date" id="date" name="date" required>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="h2 mb-4">Nouveau prêt</h1>
+                <form action="#" method="post">
+                    <div class="mb-3">
+                        <label class="form-label" for="emprunteur">Nom de l'emprunteur</label>
+                        <input class="form-control" type="text" id="emprunteur" name="emprunteur" required>
                     </div>
-                    <fieldset>
-                        <legend class="h5 mb-3">Jours d'entraînement</legend>
-                        <div class="days-list d-flex flex-wrap gap-2">
-                            <label class="btn btn-outline-primary"><input class="form-check-input me-2" type="checkbox" name="jours[]" value="lundi">Lundi</label>
-                            <label class="btn btn-outline-primary"><input class="form-check-input me-2" type="checkbox" name="jours[]" value="mardi">Mardi</label>
-                            <label class="btn btn-outline-primary"><input class="form-check-input me-2" type="checkbox" name="jours[]" value="mercredi">Mercredi</label>
-                            <label class="btn btn-outline-primary"><input class="form-check-input me-2" type="checkbox" name="jours[]" value="jeudi">Jeudi</label>
-                            <label class="btn btn-outline-primary"><input class="form-check-input me-2" type="checkbox" name="jours[]" value="vendredi">Vendredi</label>
+                    <div class="mb-3">
+                        <label class="form-label" for="email">E-mail</label>
+                        <input class="form-control" type="email" id="email" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="equipement">Équipement</label>
+                        <select class="form-select" id="equipement" name="equipement" required>
+                            <option value="" selected disabled>Choisir un équipement</option>
+                            <option value="VP-001">Vidéoprojecteur</option>
+                            <option value="VP-002">Câble HDMI</option>
+                            <option value="VP-003">Appareil photo</option>
+                            <option value="VP-004">Lampe de travail</option>
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-6 mb-3">
+                            <label class="form-label" for="date_sortie">Date de sortie</label>
+                            <input class="form-control" type="date" id="date_sortie" name="date_sortie" required>
                         </div>
-                    </fieldset>
-                </div>
-            </section>
-
-            <section class="card form-card shadow-sm">
-                <div class="card-body p-4">
-                    <h2 class="h5 mb-3">Choisir les exercices</h2>
-                    <div class="table-responsive">
-        <table class="table table-striped table-hover align-middle mb-0">
-            <thead>
-                <tr class="table-dark">
-                    <th scope="col">Groupe musculaire</th>
-                    <th scope="col">Exercice</th>
-                    <th scope="col" class="text-center">Sélection</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <!-- Pectoraux -->
-                <tr>
-                    <th scope="row" rowspan="3">Pectoraux</th>
-                    <td>Développé couché</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="developpe_couche" aria-label="Sélectionner Développé couché"></td>
-                </tr>
-                <tr>
-                    <td>Développé incliné</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="developpe_incline" aria-label="Sélectionner Développé incliné"></td>
-                </tr>
-                <tr>
-                    <td>Pompes</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="pompes" aria-label="Sélectionner Pompes"></td>
-                </tr>
-
-                <!-- Dos -->
-                <tr>
-                    <th scope="row" rowspan="4">Dos</th>
-                    <td>Tractions</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="tractions" aria-label="Sélectionner Tractions"></td>
-                </tr>
-                <tr>
-                    <td>Rowing barre</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="rowing" aria-label="Sélectionner Rowing barre"></td>
-                </tr>
-                <tr>
-                    <td>Tirage vertical</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="tirage_vertical" aria-label="Sélectionner Tirage vertical"></td>
-                </tr>
-                <tr>
-                    <td>Tirage horizontal</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="tirage_horizontal" aria-label="Sélectionner Tirage horizontal"></td>
-                </tr>
-
-                <!-- Jambes -->
-                <tr>
-                    <th scope="row" rowspan="4">Jambes</th>
-                    <td>Squat</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="squat" aria-label="Sélectionner Squat"></td>
-                </tr>
-                <tr>
-                    <td>Presse à cuisses</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="presse" aria-label="Sélectionner Presse à cuisses"></td>
-                </tr>
-                <tr>
-                    <td>Fentes</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="fentes" aria-label="Sélectionner Fentes"></td>
-                </tr>
-                <tr>
-                    <td>Leg curl</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="leg_curl" aria-label="Sélectionner Leg curl"></td>
-                </tr>
-
-                <!-- Épaules -->
-                <tr>
-                    <th scope="row" rowspan="3">Épaules</th>
-                    <td>Développé militaire</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="developpe_militaire" aria-label="Sélectionner Développé militaire"></td>
-                </tr>
-                <tr>
-                    <td>Élévations latérales</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="elevation_laterale" aria-label="Sélectionner Élévations latérales"></td>
-                </tr>
-                <tr>
-                    <td>Oiseau avec haltères</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="oiseau" aria-label="Sélectionner Oiseau avec haltères"></td>
-                </tr>
-
-                <!-- Biceps -->
-                <tr>
-                    <th scope="row" rowspan="3">Biceps</th>
-                    <td>Curl barre</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="curl_barre" aria-label="Sélectionner Curl barre"></td>
-                </tr>
-                <tr>
-                    <td>Curl marteau</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="curl_marteau" aria-label="Sélectionner Curl marteau"></td>
-                </tr>
-                <tr>
-                    <td>Curl incliné</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="curl_incline" aria-label="Sélectionner Curl incliné"></td>
-                </tr>
-
-                <!-- Triceps -->
-                <tr>
-                    <th scope="row" rowspan="3">Triceps</th>
-                    <td>Extension poulie</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="extension_poulie" aria-label="Sélectionner Extension poulie"></td>
-                </tr>
-                <tr>
-                    <td>Dips</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="dips" aria-label="Sélectionner Dips"></td>
-                </tr>
-                <tr>
-                    <td>Barre au front</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="barre_au_front" aria-label="Sélectionner Barre au front"></td>
-                </tr>
-
-                <!-- Abdominaux -->
-                <tr>
-                    <th scope="row" rowspan="3">Abdominaux</th>
-                    <td>Crunch</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="crunch" aria-label="Sélectionner Crunch"></td>
-                </tr>
-                <tr>
-                    <td>Gainage</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="gainage" aria-label="Sélectionner Gainage"></td>
-                </tr>
-                <tr>
-                    <td>Relevé de jambes</td>
-                    <td class="text-center"><input class="form-check-input" type="checkbox" name="exercices[]" value="releve_jambes" aria-label="Sélectionner Relevé de jambes"></td>
-                </tr>
-            </tbody>
-                        </table>
+                        <div class="col-12 col-md-6 mb-3">
+                            <label class="form-label" for="date_retour">Retour prévu</label>
+                            <input class="form-control" type="date" id="date_retour" name="date_retour" required>
+                        </div>
                     </div>
-                    <div class="d-flex flex-column flex-sm-row gap-2 justify-content-end mt-4">
-                        <a class="btn btn-outline-secondary" href="liste.html">Annuler</a>
-                        <button class="btn btn-primary px-4" type="submit">Créer la séance</button>
+                    <div class="mb-4">
+                        <label class="form-label" for="remarques">Remarques</label>
+                        <textarea class="form-control" id="remarques" name="remarques" rows="3"></textarea>
                     </div>
-                </div>
-            </section>
-        </form>
+                    <button class="btn btn-primary w-100" type="submit">Enregistrer le prêt</button>
+                </form>
+            </div>
+        </div>
     </main>
+
+    <footer class="border-top py-3 mt-4">
+        <div class="container text-center"><p class="small text-body-secondary mb-0">© 2026 ITUniversity</p></div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
